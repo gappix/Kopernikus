@@ -1,0 +1,142 @@
+% !TEX encoding = UTF-8 Unicode
+%....................................................................................
+%   MESSA DI NATALE 2026
+%   Compilare dalla radice del progetto.
+%   Accordi (A4) o solo testi (A5): attivare UNA delle due righe \documentclass.
+%....................................................................................
+
+
+%% CHORDED Settings
+\documentclass[a4vert,twocolumns, titleindex,tematicindex,chorded,palatino]{canzoniereonline}
+%% LYRIC SETTINGS
+%\documentclass[a5vert,twocolumns, titleindex,tematicindex,lyric,palatino]{canzoniereonline}
+%>>>> a5vert,twocolumns, titleindex,tematicindex,lyric, palatino
+%\documentclass[a5vert,twocolumns, titleindex,tematicindex,lyric,libertine]{canzoniereonline}%
+
+%opzioni formato: singoli, standard (A4), a5vert, b5vert, a5oriz, a6vert;
+%opzioni accordi: lyric, chorded {quelli d Songs}
+%opzioni font: palatino, libertine
+%opzioni segno minore: "minorsign=quel che vuoi"
+%opzioni indici: authorsindex, titleindex, tematicindex
+%opzioi copertina: cover e nocover
+%opzioni colonne: twocolumns, onecolumn;
+\def\canzsongcolumsnumber{2}
+
+
+
+
+
+
+% PACCHETTI DA IMPORTARE
+%-------------------------------------------------------------------------------                   
+\usepackage[italian]{babel}
+\usepackage[hidelinks]{hyperref}
+\usepackage{wasysym} %per \eightnote e \quarternote
+
+
+
+
+
+% NUOVI COMANDI E VARIABILI GLOBALI
+%--------------------------------------------------------------------------------
+%Command to chapter subsectioning
+\renewcommand{\songchapter}{\chapter*}
+
+%------------
+\makeatletter
+\newcommand*{\textoverline}[1]{$\overline{\hbox{#1}}\m@th$}
+\makeatother
+%-----------
+
+%------------
+% Righe unite: con LaTeX recente (provato con 2023-11) \obeylines manda il fine riga a \obeyedline
+% e songs.sty v3.0 non lo riconosce piu' come \par. Una riga che finisce con un
+% accordo sull'ultima parola si attacca alla riga dopo. Qui si ripristina il
+% comportamento classico solo dentro le strofe; con un LaTeX vecchio non cambia nulla.
+\makeatletter
+{\catcode`\^^M=\active %
+\gdef\SB@obeylines{\let\par\SB@par\catcode`\^^M\active\let^^M\par\let\@par\SB@@par}}%
+\makeatother
+%-----------
+
+
+
+
+
+%Counter globale per tenere traccia di una numerazione progressiva
+%Si affianca a un altro counter già utilizzato nella classe CanzoniereOnLine "songnum" 
+%che, tuttavia, si riazzera ognivolta viene definito un nuovo ambiente \beginsongs{}
+\newcounter{GlobalSongCounter} 
+
+%Ciascun capitolo contiene già tutta la logica di gestione della 
+%numerazione progressiva, del DB locale da cui attingere le canzoni
+%e la creazione/chiusura dell'ambiente in cui vengono importate 
+%tutte le canzoni relative
+\addtocounter{GlobalSongCounter}{1} %set starting song counter to 1 (0 otherwise)
+
+
+
+
+%Starting Document
+\begin{document}
+
+\songchapter{Messa di Natale 2026}
+
+
+\begin{songs}{}
+\songcolumns{\canzsongcolumsnumber}
+\setcounter{songnum}{\theGlobalSongCounter} %set songnum counter, otherwise would be reset
+
+
+% Prima la cartella del libretto, poi le canzoni condivise del canzoniere
+\makeatletter \def\input@path{{NataleMessa26/}{Songs/Natale/}{Songs/Liturgia/}} \makeatother
+
+% Ordine della scaletta (2026-12-24)
+\input{venite_fedeli}
+\input{gloria_gen_verde}          % copia in NataleMessa26/: testo "amati dal Signore"
+\input{alleluia_la_tua_parola}    % in NataleMessa26/
+\input{quando_nacque_gesu}
+\input{in_questa_notte_splendida}
+\input{santo_pini}                % copia in NataleMessa26/
+\input{pane_del_cielo}
+\input{joy_to_the_world}          % in NataleMessa26/: Gioia al mondo in inglese
+\input{senti_l_angelo}            % versione inglese pronta: hark_the_herald_angels_sing
+\input{la_sulla_montagna}
+\input{re_dei_re}
+
+
+\end{songs}
+
+
+
+
+% INDEXES AND CLOSURE
+%-------------------------------------------------------------------------------
+
+% \ifcanzsingole
+% 	\relax
+% \else
+% 	\iftitleindex
+% 		\ifxetex
+% 		\printindex[alfabetico]
+% 		\else
+% 		\printindex
+% 		\fi
+% 	\else
+% 	\fi
+% 	\ifauthorsindex
+% 	\printindex[autori]
+% 	\else
+% 	\fi
+% 	\iftematicindex
+% 	\printindex[tematico]
+% 	\else
+% 	\fi	
+% \fi
+
+% \cleartoleftpage
+
+% \colophon
+
+ 
+\end{document}
