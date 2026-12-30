@@ -1,0 +1,1 @@
+2026-12-30 · planner · rule "a °wp starts only from an °analysis-snpN" · a songbook has no research design, so °wp-1 starts from the brief · allow a third kind of °wp (publishing or software work) with its brief as source
